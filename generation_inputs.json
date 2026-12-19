@@ -1,0 +1,288 @@
+{
+  "profile": {
+    "editors": [
+      {
+        "id": "ipp_online",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1",
+            "names": {
+              "0": "Offline",
+              "1": "Online"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ipp_state",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2,3,4",
+            "names": {
+              "0": "Offline",
+              "1": "Idle",
+              "2": "Printing",
+              "3": "Stopped",
+              "4": "Sleeping"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ipp_error",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2,3,4,5,6,7,8,9",
+            "names": {
+              "0": "None",
+              "1": "Low Toner/Ink",
+              "2": "Out of Toner/Ink",
+              "3": "Low Paper",
+              "4": "Out of Paper",
+              "5": "Door Open",
+              "6": "Paper Jam",
+              "7": "Offline",
+              "8": "Needs Attention",
+              "9": "Waste Full"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ipp_yesno",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1",
+            "names": {
+              "0": "No",
+              "1": "Yes"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ipp_level",
+        "ranges": [
+          {
+            "uom": "51",
+            "min": -1,
+            "max": 100,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ipp_paper",
+        "ranges": [
+          {
+            "uom": "25",
+            "subset": "0,1,2",
+            "names": {
+              "0": "OK",
+              "1": "Low",
+              "2": "Empty"
+            }
+          }
+        ]
+      },
+      {
+        "id": "ipp_count",
+        "ranges": [
+          {
+            "uom": "56",
+            "min": 0,
+            "max": 999999,
+            "step": 1,
+            "prec": 0
+          }
+        ]
+      },
+      {
+        "id": "ED_CONTROLLER_ST",
+        "ranges": [
+          {
+            "subset": "0,1",
+            "uom": "25",
+            "names": {
+              "0": "Not Connected",
+              "1": "Connected"
+            }
+          }
+        ]
+      }
+    ],
+    "nodedefs": [
+      {
+        "id": "controller",
+        "name": "IPP Printers",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Status",
+            "editor": "ED_CONTROLLER_ST"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "DISCOVER",
+              "name": "Discover",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      },
+      {
+        "id": "printer",
+        "name": "IPP Printer",
+        "properties": [
+          {
+            "id": "ST",
+            "name": "Online",
+            "editor": "ipp_online"
+          },
+          {
+            "id": "PSTATE",
+            "name": "Printer State",
+            "editor": "ipp_state"
+          },
+          {
+            "id": "PRINTING",
+            "name": "Printing",
+            "editor": "ipp_yesno"
+          },
+          {
+            "id": "LOW_TONER",
+            "name": "Low Toner/Ink",
+            "editor": "ipp_yesno"
+          },
+          {
+            "id": "LOW_PAPER",
+            "name": "Low Paper",
+            "editor": "ipp_yesno"
+          },
+          {
+            "id": "DOOR_OPEN",
+            "name": "Door Open",
+            "editor": "ipp_yesno"
+          },
+          {
+            "id": "JAM",
+            "name": "Paper Jam",
+            "editor": "ipp_yesno"
+          },
+          {
+            "id": "ERR",
+            "name": "Error",
+            "editor": "ipp_error"
+          },
+          {
+            "id": "INK_K",
+            "name": "Black Level",
+            "editor": "ipp_level"
+          },
+          {
+            "id": "INK_C",
+            "name": "Cyan Level",
+            "editor": "ipp_level"
+          },
+          {
+            "id": "INK_M",
+            "name": "Magenta Level",
+            "editor": "ipp_level"
+          },
+          {
+            "id": "INK_Y",
+            "name": "Yellow Level",
+            "editor": "ipp_level"
+          },
+          {
+            "id": "PAPER",
+            "name": "Paper",
+            "editor": "ipp_paper"
+          },
+          {
+            "id": "JOBS",
+            "name": "Jobs Queued",
+            "editor": "ipp_count"
+          },
+          {
+            "id": "ACCEPTING",
+            "name": "Accepting Jobs",
+            "editor": "ipp_yesno"
+          }
+        ],
+        "cmds": {
+          "sends": [],
+          "accepts": [
+            {
+              "id": "REFRESH",
+              "name": "Refresh",
+              "native": "false",
+              "parameters": []
+            }
+          ]
+        },
+        "links": {
+          "ctl": [],
+          "rsp": []
+        }
+      }
+    ],
+    "linkdefs": []
+  },
+  "server_entry": {
+    "name": "IPP Printers",
+    "desc": "Finds the printers on your network that speak IPP (the Internet Printing Protocol) and shows each one's status: online, idle/printing/stopped, toner or ink levels, paper, jobs waiting, and yes/no conditions for printing, low toner/ink, low paper, door open and paper jam. Read-only: it never prints or changes anything on a printer. Plugin produced using eisy-ai.",
+    "discover": true,
+    "mdns_enabled": true,
+    "shortPoll": 30,
+    "longPoll": 600,
+    "isyAccess": false,
+    "requireEisyui": false,
+    "extra_requirements": [
+      "requests>=2.31.0"
+    ],
+    "customParams": {
+      "printers": "",
+      "auto_add": "yes",
+      "scan_network": "yes",
+      "scan_networks": "",
+      "ignore": ""
+    }
+  },
+  "readme_body": "# IPP Printers\n\nFinds printers on your network that support **IPP (Internet Printing Protocol)** and shows each one as a node on the eisy. It is read-only: it never prints and never changes anything on a printer.\n\n## What you get\n\nA controller with a **Discover** button, and one node per printer showing:\n\n- **Online** (Online / Offline)\n- **Printer State**: Idle, Printing, Stopped or Sleeping, with the printer's own alert text shown alongside when it has one\n- Yes/No fields: **Printing**, **Low Toner/Ink**, **Low Paper**, **Door Open**, **Paper Jam**\n- **Error**: the most serious problem (None, Low Toner/Ink, Out of Toner/Ink, Low Paper, Out of Paper, Door Open, Paper Jam, Offline, Needs Attention, Waste Full)\n- **Black / Cyan / Magenta / Yellow Level** (percent). A level the printer does not report shows -1 with the text Unknown, and a colour the printer does not have shows -1 with the text Not present.\n- **Paper**: OK, Low or Empty\n- **Jobs Queued** and **Accepting Jobs**\n\nA **Refresh** button on each printer polls it immediately.\n\n## How printers are found\n\nThree ways, all checked with a real IPP request before a printer is added, so only real printers become nodes:\n\n1. mDNS/Bonjour search (`_ipp._tcp`, `_ipps._tcp`, `_printer._tcp`, `_pdl-datastream._tcp`).\n2. A scan of the eisy's own /24 network (or the ranges you set) for devices listening on port 631.\n3. Addresses you type in the **printers** setting.\n\nDiscovery runs at start, when you press **Discover**, every 10 minutes, and when a printer stops answering. A printer is remembered by its IPP ID, so if its address changes it is found again and its node keeps working. New printers are added automatically unless you set `auto_add` to `no`.\n\n## Settings\n\nSee the on-screen help for `printers`, `auto_add`, `scan_network`, `scan_networks` and `ignore`.\n\n## What is and is not tested\n\n- Tested on one printer only: a **Brother HL-L2325DW** (black-and-white laser) at the author's home. Other brands and colour printers are written from the IPP standard and have **not** been tested. Colour levels, several supplies and paper levels in particular are unproven on real hardware.\n- Support varies by printer. A printer that does not report a value simply shows it as unknown. The Brother, for example, does not report how much paper is in its tray, and it does not report drum life or page count over IPP (the separate Brother Printer plugin reads those another way).\n- Printers that only accept encrypted IPP (`ipps`) are supported in the code but untested.\n- Whether polling every 30 seconds keeps a printer from sleeping is not known.\n- The plugin's own mDNS search has not been confirmed to return results on a real eisy; that is why the network scan and typed addresses exist as well.\n- A printer is not removed automatically. If you delete a node and do not want it back, add it to `ignore`.\n- The network scan only covers IPv4 networks of up to 1024 addresses each.\n\n## Notes\n\nPrinter names are used as node names. If two printers have the same name the second one gets its last address number added.\n",
+  "override_bodies": {
+    "start": "    def start(self):\n        from ipp_printer_node import LOGGER\n        from ipp_manager import get_mgr\n        LOGGER.info('IPP Printers starting')\n        get_mgr(self).on_start()\n",
+    "stop": "    def stop(self):\n        from ipp_printer_node import LOGGER\n        LOGGER.info('IPP Printers stopping')\n",
+    "discover": "    def discover(self, *args, **kwargs):\n        from ipp_manager import get_mgr\n        get_mgr(self).on_discover()\n",
+    "shortPoll": "    def shortPoll(self, *args, **kwargs):\n        from ipp_manager import get_mgr\n        get_mgr(self).poll_fast()\n",
+    "longPoll": "    def longPoll(self, *args, **kwargs):\n        from ipp_manager import get_mgr\n        get_mgr(self).poll_slow()\n",
+    "processConfig": "    def processConfig(self, *args, **kwargs):\n        pass\n",
+    "parameterHandler": "    def parameterHandler(self, params):\n        from ipp_manager import get_mgr\n        get_mgr(self).on_params(params)\n",
+    "customParamHandler": "    def customParamHandler(self, *args, **kwargs):\n        pass\n",
+    "handle_mdns_results": "    def handle_mdns_results(self, results):\n        from ipp_manager import get_mgr\n        get_mgr(self).on_mdns(results)\n"
+  },
+  "node_classes": {
+    "ipp_printer_node": "'''IPP printers: protocol helpers and the printer node.\n\nTalks IPP (RFC 8010/8011, PWG 5100.13) over HTTP with Get-Printer-Attributes.\nRead-only: the plugin never prints and never changes anything on a printer.\nSettings, discovery and polling live in ipp_manager.py.\n'''\nimport ipaddress\nimport json\nimport re\nimport socket\nimport struct\nimport threading\nfrom concurrent.futures import ThreadPoolExecutor\n\nimport requests\nimport udi_interface\n\nLOGGER = udi_interface.LOGGER\n\nMDNS_TYPES = ('_ipp._tcp', '_ipps._tcp', '_printer._tcp', '_pdl-datastream._tcp')\nIPP_PATHS = ('/ipp/print', '/ipp/printer', '/ipp', '/printer', '/')\nIPP_PORT = 631\nLOW_PCT = 10        # a supply or paper tray at or below this percent counts as low\nMAX_SCAN = 1024     # never scan more addresses than this in one network\n\nREQUESTED = (\n    'printer-state', 'printer-state-reasons', 'printer-state-message',\n    'printer-is-accepting-jobs', 'queued-job-count',\n    'marker-names', 'marker-types', 'marker-levels', 'marker-low-levels',\n    'marker-high-levels', 'marker-colors', 'printer-input-tray',\n    'printer-alert-description', 'printer-make-and-model', 'printer-name',\n    'printer-info', 'printer-uuid', 'printer-dns-sd-name',\n)\n\nSUPPLY_LOW = ('toner-low', 'marker-supply-low', 'developer-low')\nSUPPLY_EMPTY = ('toner-empty', 'marker-supply-empty', 'developer-empty')\nPAPER_LOW = ('media-low',)\nPAPER_EMPTY = ('media-empty', 'media-needed')\nDOOR = ('door-open', 'cover-open', 'interlock-open')\nJAM = ('media-jam',)\nWASTE = ('marker-waste-almost-full', 'marker-waste-full')\nOFFLINE = ('offline', 'shutdown')\nKNOWN = set(SUPPLY_LOW + SUPPLY_EMPTY + PAPER_LOW + PAPER_EMPTY + DOOR + JAM + WASTE + OFFLINE)\n\n\n# ----------------------------------------------------------------------------\n# IPP encode / decode\n# ----------------------------------------------------------------------------\ndef _attr(tag, name, value):\n    n = name.encode('utf-8')\n    v = value.encode('utf-8')\n    return struct.pack('>BH', tag, len(n)) + n + struct.pack('>H', len(v)) + v\n\n\ndef build_request(uri, rid=1, requested=REQUESTED):\n    '''IPP 2.0 Get-Printer-Attributes (operation 0x000B) for the named attributes.'''\n    body = struct.pack('>BBHI', 2, 0, 0x000B, rid) + bytes([1])\n    body += _attr(0x47, 'attributes-charset', 'utf-8')\n    body += _attr(0x48, 'attributes-natural-language', 'en')\n    body += _attr(0x45, 'printer-uri', uri)\n    for i, a in enumerate(requested):\n        body += _attr(0x44, 'requested-attributes' if i == 0 else '', a)\n    return body + bytes([3])\n\n\ndef _dec(tag, v):\n    if tag in (0x21, 0x23):\n        return struct.unpack('>i', v)[0] if len(v) == 4 else None\n    if tag == 0x22:\n        return bool(v[0]) if v else False\n    if tag == 0x33 and len(v) == 8:\n        return struct.unpack('>ii', v)\n    if tag == 0x32 and len(v) == 9:\n        return struct.unpack('>iib', v)\n    if tag in (0x10, 0x12, 0x13, 0x34, 0x37):\n        return None          # out-of-band values and collection delimiters\n    if tag == 0x31:\n        return v.hex()\n    return v.decode('utf-8', 'replace')\n\n\ndef parse_response(data):\n    '''Returns (status_code, {attribute: [values]}) for the printer-attributes group.'''\n    if len(data) < 9:\n        raise ValueError('short IPP reply')\n    status = struct.unpack('>H', data[2:4])[0]\n    n = len(data)\n    i = 8\n    group = None\n    cur = None\n    out = {}\n    while i < n:\n        t = data[i]\n        i += 1\n        if t == 0x03:\n            break\n        if t <= 0x05:\n            group = t\n            cur = None\n            continue\n        if i + 2 > n:\n            raise ValueError('truncated IPP reply')\n        nl = struct.unpack('>H', data[i:i + 2])[0]\n        i += 2\n        name = data[i:i + nl].decode('utf-8', 'replace')\n        i += nl\n        if i + 2 > n:\n            raise ValueError('truncated IPP reply')\n        vl = struct.unpack('>H', data[i:i + 2])[0]\n        i += 2\n        if i + vl > n:\n            raise ValueError('truncated IPP reply')\n        v = data[i:i + vl]\n        i += vl\n        if group != 4:\n            continue\n        if nl:\n            cur = name\n            out[cur] = []\n        if cur is None:\n            continue\n        out[cur].append(_dec(t, v))\n    return status, out\n\n\ndef _list(attrs, name):\n    return [v for v in attrs.get(name, []) if v is not None]\n\n\ndef _first(attrs, name, default=None):\n    for v in attrs.get(name, []):\n        if v is not None:\n            return v\n    return default\n\n\ndef _int(s):\n    try:\n        return int(str(s).strip())\n    except (TypeError, ValueError):\n        return None\n\n\n# ----------------------------------------------------------------------------\n# Interpreting what a printer reports\n# ----------------------------------------------------------------------------\ndef parse_reasons(values):\n    '''{reason: severity}; the -report/-warning/-error suffix is split off (None if absent).'''\n    out = {}\n    for raw in values:\n        r = str(raw).strip().lower()\n        if not r or r == 'none':\n            continue\n        sev = None\n        for suffix in ('report', 'warning', 'error'):\n            if r.endswith('-' + suffix):\n                sev = suffix\n                r = r[:-(len(suffix) + 1)]\n                break\n        out[r] = sev\n    return out\n\n\ndef colour_of(name, hexcolor):\n    '''K, C, M or Y from a marker name (preferred) or its #rrggbb colour; None if unclear.'''\n    for t in re.split('[^a-z]+', (name or '').lower()):\n        if t in ('black', 'bk', 'k'):\n            return 'K'\n        if t in ('cyan', 'c'):\n            return 'C'\n        if t in ('magenta', 'm'):\n            return 'M'\n        if t in ('yellow', 'y'):\n            return 'Y'\n    m = re.match('#?([0-9a-fA-F]{2})([0-9a-fA-F]{2})([0-9a-fA-F]{2})', str(hexcolor or '').strip())\n    if m:\n        key = tuple(int(x, 16) >= 128 for x in m.groups())\n        return {(False, False, False): 'K', (False, True, True): 'C',\n                (True, False, True): 'M', (True, True, False): 'Y'}.get(key)\n    return None\n\n\ndef parse_supplies(attrs):\n    '''One dict per marker: colour, level (percent or None), low threshold, supply (toner/ink).'''\n    names = _list(attrs, 'marker-names')\n    types = _list(attrs, 'marker-types')\n    levels = _list(attrs, 'marker-levels')\n    lows = _list(attrs, 'marker-low-levels')\n    highs = _list(attrs, 'marker-high-levels')\n    colors = _list(attrs, 'marker-colors')\n    out = []\n    for i in range(max(len(names), len(types), len(levels))):\n        typ = str(types[i]).lower() if i < len(types) else ''\n        supply = (not typ) or (('toner' in typ or 'ink' in typ) and 'waste' not in typ)\n        lvl = levels[i] if i < len(levels) else None\n        low = lows[i] if i < len(lows) else None\n        high = highs[i] if i < len(highs) else None\n        if not isinstance(lvl, int) or lvl < 0:\n            lvl = None\n        if not isinstance(low, int) or low <= 0:\n            low = None\n        if isinstance(high, int) and high > 0 and high != 100:\n            if lvl is not None:\n                lvl = lvl * 100.0 / high\n            if low is not None:\n                low = low * 100.0 / high\n        if lvl is not None:\n            lvl = int(max(0, min(100, round(lvl))))\n        name = str(names[i]) if i < len(names) else ''\n        color = colors[i] if i < len(colors) else ''\n        out.append({'name': name, 'supply': supply, 'level': lvl, 'low': low,\n                    'color': colour_of(name, color)})\n    return out\n\n\ndef _trays(attrs):\n    out = []\n    for s in _list(attrs, 'printer-input-tray'):\n        d = {}\n        for part in str(s).split(';'):\n            k, _sep, v = part.partition('=')\n            if k.strip():\n                d[k.strip().lower()] = v.strip()\n        out.append(d)\n    return out\n\n\ndef paper_status(attrs, reasons):\n    '''0 OK, 1 Low, 2 Empty. State reasons win; tray levels are used only when they are real.'''\n    if any(r in PAPER_EMPTY for r in reasons):\n        return 2\n    if any(r in PAPER_LOW for r in reasons):\n        return 1\n    pcts = []\n    for t in _trays(attrs):\n        if 'manual' in t.get('type', '').lower():\n            continue\n        lvl = _int(t.get('level'))\n        if lvl is None or lvl < 0:\n            continue\n        if t.get('unit', '').lower() == 'percent':\n            pcts.append(lvl)\n            continue\n        cap = _int(t.get('maxcapacity'))\n        if cap and cap > 0:\n            pcts.append(lvl * 100.0 / cap)\n        elif lvl == 0:\n            pcts.append(0)\n    if pcts:\n        if all(p <= 0 for p in pcts):\n            return 2\n        if all(p <= LOW_PCT for p in pcts):\n            return 1\n    return 0\n\n\ndef identity(attrs):\n    u = str(_first(attrs, 'printer-uuid', '') or '').strip().lower()\n    if u.startswith('urn:uuid:'):\n        u = u[9:]\n    name = ''\n    for k in ('printer-dns-sd-name', 'printer-make-and-model', 'printer-info', 'printer-name'):\n        v = str(_first(attrs, k, '') or '').strip()\n        if v:\n            name = v\n            break\n    return {'uuid': u, 'name': name,\n            'model': str(_first(attrs, 'printer-make-and-model', '') or '').strip()}\n\n\ndef interpret(attrs):\n    '''Turn a Get-Printer-Attributes reply into the values the node shows.\n\n    state: 1 Idle, 2 Printing, 3 Stopped, 4 Sleeping.\n    err: 0 None, 1 Low Toner/Ink, 2 Out of Toner/Ink, 3 Low Paper, 4 Out of Paper,\n    5 Door Open, 6 Paper Jam, 7 Offline, 8 Needs Attention, 9 Waste Full.\n    levels: {colour: percent or None}; a colour is absent when the printer has no such marker.'''\n    st = _first(attrs, 'printer-state')\n    reasons = parse_reasons(_list(attrs, 'printer-state-reasons'))\n    alerts = [str(a).strip() for a in _list(attrs, 'printer-alert-description') if str(a).strip()]\n    msg = str(_first(attrs, 'printer-state-message', '') or '').strip()\n    text = alerts[0] if alerts else msg\n    sleeping = ('sleep' in (' '.join(alerts) + ' ' + msg).lower()\n                or any('sleep' in r for r in reasons))\n    if st == 5:\n        state = 3\n    elif st == 4:\n        state = 2\n    elif sleeping:\n        state = 4\n    else:\n        state = 1\n    levels = {}\n    low = False\n    empty = False\n    for s in parse_supplies(attrs):\n        if not s['supply']:\n            continue\n        lv = s['level']\n        if s['color'] and s['color'] not in levels:\n            levels[s['color']] = lv\n        if lv is not None:\n            thr = s['low'] if s['low'] is not None else LOW_PCT\n            if lv == 0:\n                empty = True\n            elif lv <= thr:\n                low = True\n    low = low or any(r in SUPPLY_LOW for r in reasons)\n    empty = empty or any(r in SUPPLY_EMPTY for r in reasons)\n    paper = paper_status(attrs, reasons)\n    door = any(r in DOOR for r in reasons)\n    jam = any(r in JAM for r in reasons)\n    waste = any(r in WASTE for r in reasons)\n    offline = any(r in OFFLINE for r in reasons)\n    attention = any(sev == 'error' and r not in KNOWN for r, sev in reasons.items())\n    err = 0\n    if jam:\n        err = 6\n    elif door:\n        err = 5\n    elif empty:\n        err = 2\n    elif paper == 2:\n        err = 4\n    elif waste:\n        err = 9\n    elif offline:\n        err = 7\n    elif attention:\n        err = 8\n    elif low:\n        err = 1\n    elif paper == 1:\n        err = 3\n    jobs = _first(attrs, 'queued-job-count')\n    return {\n        'state': state,\n        'printing': st == 4,\n        'text': text,\n        'low_toner': low or empty,\n        'low_paper': paper >= 1,\n        'door_open': door,\n        'jam': jam,\n        'err': err,\n        'paper': paper,\n        'levels': levels,\n        'jobs': jobs if isinstance(jobs, int) and jobs >= 0 else 0,\n        'accepting': _first(attrs, 'printer-is-accepting-jobs') is not False,\n    }\n\n\n# ----------------------------------------------------------------------------\n# Talking to a printer\n# ----------------------------------------------------------------------------\ndef query(host, port=IPP_PORT, path='/ipp/print', scheme='ipp', timeout=5.0):\n    '''One Get-Printer-Attributes request. Returns the attribute dict, or None on any failure.'''\n    path = '/' + str(path or '').lstrip('/')\n    uri = '%s://%s:%d%s' % (scheme, host, port, path)\n    url = '%s://%s:%d%s' % ('https' if scheme == 'ipps' else 'http', host, port, path)\n    try:\n        if scheme == 'ipps':\n            import urllib3\n            urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)\n        r = requests.post(url, data=build_request(uri), timeout=timeout, verify=False,\n                          headers={'Content-Type': 'application/ipp'})\n        if r.status_code != 200:\n            return None\n        status, attrs = parse_response(r.content)\n        if status >= 0x0100:\n            return None\n        return attrs\n    except Exception as ex:\n        LOGGER.debug('IPP %s: %s', uri, ex)\n        return None\n\n\ndef is_printer(attrs):\n    return bool(attrs) and ('printer-state' in attrs or 'printer-make-and-model' in attrs)\n\n\ndef probe(cand, timeout=4.0):\n    '''Try the usual IPP paths on one candidate. Returns (path, attrs) or None.'''\n    paths = []\n    first = cand.get('path') or ''\n    for p in ([first] if first else []) + list(IPP_PATHS):\n        p = '/' + p.lstrip('/')\n        if p not in paths:\n            paths.append(p)\n    for p in paths:\n        attrs = query(cand['host'], cand['port'], p, cand['scheme'], timeout)\n        if is_printer(attrs):\n            return p, attrs\n    return None\n\n\n# ----------------------------------------------------------------------------\n# Finding printers\n# ----------------------------------------------------------------------------\ndef _truthy(v, default=True):\n    if v is None or str(v).strip() == '':\n        return default\n    return str(v).strip().lower() not in ('no', 'false', '0', 'off', 'n')\n\n\ndef parse_targets(text):\n    '''Typed printer addresses: ip, ip:port, ip/path or ipp://ip:port/path, comma separated.'''\n    out = []\n    raw = str(text or '').replace(chr(10), ',').replace(';', ',')\n    for tok in raw.split(','):\n        tok = tok.strip()\n        if not tok:\n            continue\n        m = re.match('^(?:(ipps?)://)?([A-Za-z0-9._-]+)(?::([0-9]+))?(/[^ ]*)?$', tok)\n        if not m:\n            LOGGER.warning('Ignoring printer address that cannot be read: %s', tok)\n            continue\n        out.append({'host': m.group(2), 'port': int(m.group(3) or IPP_PORT),\n                    'path': m.group(4) or '', 'scheme': m.group(1) or 'ipp', 'manual': True})\n    return out\n\n\ndef local_net():\n    try:\n        s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\n        try:\n            s.connect(('192.0.2.1', 9))\n            ip = s.getsockname()[0]\n        finally:\n            s.close()\n        return ipaddress.ip_network(ip + '/24', strict=False)\n    except Exception:\n        return None\n\n\ndef scan_targets(spec, own=None):\n    '''Host addresses to scan: the listed CIDR ranges, or the eisy's own /24.'''\n    nets = []\n    for tok in str(spec or '').replace(';', ',').replace(' ', ',').split(','):\n        if not tok.strip():\n            continue\n        try:\n            nets.append(ipaddress.ip_network(tok.strip(), strict=False))\n        except ValueError:\n            LOGGER.warning('Ignoring scan network that cannot be read: %s', tok)\n    if not nets:\n        n = own or local_net()\n        if n:\n            nets.append(n)\n    hosts = []\n    for n in nets:\n        if n.version != 4:\n            continue\n        if n.num_addresses > MAX_SCAN:\n            LOGGER.warning('Scan network %s is too large (limit %d addresses); skipped', n, MAX_SCAN)\n            continue\n        hosts.extend(str(h) for h in n.hosts())\n    return hosts\n\n\ndef scan_open(hosts, port=IPP_PORT, timeout=0.7, workers=64):\n    '''Addresses that accept a TCP connection on the printing port.'''\n    def one(ip):\n        s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)\n        s.settimeout(timeout)\n        try:\n            s.connect((ip, port))\n            return ip\n        except OSError:\n            return None\n        finally:\n            s.close()\n    if not hosts:\n        return []\n    with ThreadPoolExecutor(max_workers=workers) as ex:\n        return [ip for ip in ex.map(one, hosts) if ip]\n\n\n_IP_RE = re.compile('(?:[0-9]{1,3}[.]){3}[0-9]{1,3}')\n_WORDS = ('_ipp', 'printer', 'pdl-datastream', 'airprint')\n\n\ndef _ips(text):\n    out = []\n    for m in _IP_RE.findall(text):\n        parts = [int(x) for x in m.split('.')]\n        if any(p > 255 for p in parts):\n            continue\n        if parts[0] in (0, 127) or (parts[0] == 169 and parts[1] == 254):\n            continue\n        if m not in out:\n            out.append(m)\n    return out\n\n\ndef _ips_of(obj, text):\n    if isinstance(obj, dict):\n        for k in ('addresses', 'address', 'ip', 'ipv4', 'host_ip'):\n            if k in obj:\n                found = _ips(json.dumps(obj[k], default=str))\n                if found:\n                    return found\n    return _ips(text)\n\n\ndef _stype(obj):\n    for k in ('service_type', 'type', 'service', 'stype'):\n        if isinstance(obj.get(k), str):\n            return obj[k].lower()\n    return ''\n\n\ndef _add_candidate(obj, text, ips, out):\n    stype = _stype(obj)\n    is_ipp = stype.startswith('_ipp')\n    port, scheme, path = IPP_PORT, 'ipp', ''\n    if is_ipp:\n        scheme = 'ipps' if stype.startswith('_ipps') else 'ipp'\n        p = obj.get('port')\n        if isinstance(p, int) and 0 < p < 65536:\n            port = p\n        txt = obj.get('txt')\n        if isinstance(txt, dict) and isinstance(txt.get('rp'), str) and txt['rp'].strip('/'):\n            path = '/' + txt['rp'].strip('/')\n    out.append({'host': ips[0], 'port': port, 'path': path, 'scheme': scheme,\n                'manual': False, 'ipp': is_ipp})\n\n\ndef _walk(obj, out):\n    if not isinstance(obj, (dict, list, tuple)):\n        return False\n    if isinstance(obj, dict) and _stype(obj):\n        text = json.dumps(obj, default=str).lower()\n        ips = _ips_of(obj, text)\n        if ips and any(w in text for w in _WORDS):\n            _add_candidate(obj, text, ips, out)\n            return True\n    children = list(obj.values()) if isinstance(obj, dict) else list(obj)\n    found = False\n    for ch in children:\n        if _walk(ch, out):\n            found = True\n    if found or not isinstance(obj, dict):\n        return found\n    text = json.dumps(obj, default=str).lower()\n    if not any(w in text for w in _WORDS):\n        return False\n    ips = _ips_of(obj, text)\n    if not ips:\n        return False\n    _add_candidate(obj, text, ips, out)\n    return True\n\n\ndef extract_mdns(results):\n    '''Printer candidates (one per IPv4 address) from an mDNS result of unconfirmed shape.\n    An _ipp entry, which carries the port and path, wins over a _printer/_pdl entry.'''\n    found = []\n    _walk(results, found)\n    found.sort(key=lambda c: 0 if c['ipp'] else 1)\n    out = []\n    seen = set()\n    for c in found:\n        if c['host'] in seen:\n            continue\n        seen.add(c['host'])\n        out.append({k: c[k] for k in ('host', 'port', 'path', 'scheme', 'manual')})\n    return out\n\n\n# ----------------------------------------------------------------------------\n# Node\n# ----------------------------------------------------------------------------\nclass PrinterNode(udi_interface.Node):\n    id = 'printer'\n    drivers = [\n        {'driver': 'ST', 'value': 0, 'uom': 25},\n        {'driver': 'PSTATE', 'value': 0, 'uom': 25},\n        {'driver': 'PRINTING', 'value': 0, 'uom': 25},\n        {'driver': 'LOW_TONER', 'value': 0, 'uom': 25},\n        {'driver': 'LOW_PAPER', 'value': 0, 'uom': 25},\n        {'driver': 'DOOR_OPEN', 'value': 0, 'uom': 25},\n        {'driver': 'JAM', 'value': 0, 'uom': 25},\n        {'driver': 'ERR', 'value': 0, 'uom': 25},\n        {'driver': 'INK_K', 'value': -1, 'uom': 51},\n        {'driver': 'INK_C', 'value': -1, 'uom': 51},\n        {'driver': 'INK_M', 'value': -1, 'uom': 51},\n        {'driver': 'INK_Y', 'value': -1, 'uom': 51},\n        {'driver': 'PAPER', 'value': 0, 'uom': 25},\n        {'driver': 'JOBS', 'value': 0, 'uom': 56},\n        {'driver': 'ACCEPTING', 'value': 1, 'uom': 25},\n    ]\n    LEVEL_DRIVERS = (('K', 'INK_K'), ('C', 'INK_C'), ('M', 'INK_M'), ('Y', 'INK_Y'))\n\n    def __init__(self, polyglot, primary, address, name, manager, pid):\n        super().__init__(polyglot, primary, address, name)\n        self.manager = manager\n        self.pid = pid\n\n    def set_offline(self):\n        self.setDriver('ST', 0)\n        self.setDriver('PSTATE', 0, text='Offline')\n        self.setDriver('PRINTING', 0)\n\n    def apply(self, r):\n        self.setDriver('ST', 1)\n        self.setDriver('PSTATE', r['state'], text=r['text'] or None)\n        self.setDriver('PRINTING', 1 if r['printing'] else 0)\n        self.setDriver('LOW_TONER', 1 if r['low_toner'] else 0)\n        self.setDriver('LOW_PAPER', 1 if r['low_paper'] else 0)\n        self.setDriver('DOOR_OPEN', 1 if r['door_open'] else 0)\n        self.setDriver('JAM', 1 if r['jam'] else 0)\n        self.setDriver('ERR', r['err'])\n        for colour, drv in self.LEVEL_DRIVERS:\n            lv = r['levels'].get(colour)\n            if lv is not None:\n                self.setDriver(drv, lv)\n            elif colour in r['levels']:\n                self.setDriver(drv, -1, text='Unknown')\n            else:\n                self.setDriver(drv, -1, text='Not present')\n        self.setDriver('PAPER', r['paper'])\n        self.setDriver('JOBS', r['jobs'])\n        self.setDriver('ACCEPTING', 1 if r['accepting'] else 0)\n\n    def refresh(self, command=None):\n        threading.Thread(target=self.manager.poll_one, args=(self.pid,), daemon=True).start()\n\n    commands = {'REFRESH': refresh}\n"
+  },
+  "tests": {
+    "test_ipp.py": "import json\nimport os\nimport struct\nimport sys\nimport tempfile\nimport threading\nimport unittest\nfrom http.server import BaseHTTPRequestHandler, HTTPServer\nfrom types import SimpleNamespace\nfrom unittest.mock import MagicMock, patch\n\nsys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))\nimport ipp_printer_node as ipp  # noqa: E402\nimport ipp_manager as mm  # noqa: E402\n\n\ndef enc(tag, name, val):\n    n = name.encode()\n    return struct.pack('>BH', tag, len(n)) + n + struct.pack('>H', len(val)) + val\n\n\ndef i32(n):\n    return struct.pack('>i', n)\n\n\ndef multi(tag, name, vals):\n    '''One attribute with several values: only the first carries the name.'''\n    return [(tag, name if i == 0 else '', v) for i, v in enumerate(vals)]\n\n\ndef reply(items, status=0, extra_group5=()):\n    b = struct.pack('>BBHI', 2, 0, status, 1) + bytes([1])\n    b += enc(0x47, 'attributes-charset', b'utf-8') + enc(0x48, 'attributes-natural-language', b'en')\n    b += bytes([4])\n    for it in items:\n        b += enc(*it)\n    if extra_group5:\n        b += bytes([5])\n        for it in extra_group5:\n            b += enc(*it)\n    return b + bytes([3])\n\n\nUUID = 'urn:uuid:e3248000-80ce-11db-8000-f0a654d37564'\nTRAY = (b'type=other;mediafeed=279400;mediaxfeed=215900;maxcapacity=250;level=-3;status=0;'\n        b'name=AUTO;index=1;unit=sheets;')\n\nBROTHER = [\n    (0x23, 'printer-state', i32(3)),\n    (0x44, 'printer-state-reasons', b'none'),\n    (0x41, 'printer-alert-description', b'Sleep'),\n    (0x22, 'printer-is-accepting-jobs', bytes([1])),\n    (0x21, 'queued-job-count', i32(0)),\n    (0x42, 'marker-names', b'BK'),\n    (0x44, 'marker-types', b'toner'),\n    (0x21, 'marker-levels', i32(50)),\n    (0x21, 'marker-low-levels', i32(16)),\n    (0x21, 'marker-high-levels', i32(100)),\n    (0x41, 'marker-colors', b'#000000'),\n    (0x45, 'printer-uuid', UUID.encode()),\n    (0x41, 'printer-dns-sd-name', b'Brother HL-L2325DW'),\n    (0x41, 'printer-make-and-model', b'Brother HL-L2325DW'),\n    (0x30, 'printer-input-tray', TRAY),\n    (0x34, 'media-col-ready', b''),\n    (0x4a, '', b'media-size'), (0x34, '', b''), (0x4a, '', b'x-dimension'), (0x21, '', i32(21590)),\n    (0x37, '', b''), (0x37, '', b''),\n]\n\n\ndef attrs_of(items, **kw):\n    status, attrs = ipp.parse_response(reply(items, **kw))\n    assert status < 0x100\n    return attrs\n\n\ndef replace(items, name, new):\n    out = [it for it in items if it[1] != name]\n    return out + new\n\n\nclass TestProtocol(unittest.TestCase):\n    def test_request_encoding(self):\n        b = ipp.build_request('ipp://1.2.3.4:631/ipp/print', rid=7, requested=('a-one', 'b-two'))\n        self.assertEqual(b[:8], struct.pack('>BBHI', 2, 0, 0x000B, 7))\n        self.assertEqual(b[8], 1)\n        self.assertEqual(b[-1], 3)\n        self.assertIn(b'printer-uri', b)\n        self.assertIn(b'ipp://1.2.3.4:631/ipp/print', b)\n        # second requested value has an empty name (additional value of the same attribute)\n        tail = enc(0x44, 'requested-attributes', b'a-one') + enc(0x44, '', b'b-two') + bytes([3])\n        self.assertTrue(b.endswith(tail))\n\n    def test_parse_brother_like(self):\n        a = attrs_of(BROTHER)\n        self.assertEqual(a['printer-state'], [3])\n        self.assertEqual(a['marker-levels'], [50])\n        self.assertEqual(a['printer-is-accepting-jobs'], [True])\n        self.assertTrue(ipp.is_printer(a))\n        # collection members did not become top-level attributes\n        self.assertNotIn('x-dimension', a)\n        self.assertNotIn('media-size', a)\n\n    def test_unsupported_group_ignored_and_errors(self):\n        a = attrs_of(BROTHER, extra_group5=[(0x10, 'bogus-attribute', b'')])\n        self.assertNotIn('bogus-attribute', a)\n        with self.assertRaises(ValueError):\n            ipp.parse_response(reply(BROTHER)[:-30])\n        with self.assertRaises(ValueError):\n            ipp.parse_response(b'abc')\n\n    def test_identity(self):\n        ident = ipp.identity(attrs_of(BROTHER))\n        self.assertEqual(ident['uuid'], 'e3248000-80ce-11db-8000-f0a654d37564')\n        self.assertEqual(ident['name'], 'Brother HL-L2325DW')\n\n\nclass TestInterpret(unittest.TestCase):\n    def test_brother_asleep(self):\n        r = ipp.interpret(attrs_of(BROTHER))\n        self.assertEqual(r['state'], 4)\n        self.assertEqual(r['text'], 'Sleep')\n        self.assertFalse(r['printing'])\n        self.assertFalse(r['low_toner'])\n        self.assertFalse(r['low_paper'])\n        self.assertEqual(r['err'], 0)\n        self.assertEqual(r['paper'], 0)\n        self.assertEqual(r['levels'], {'K': 50})\n        self.assertEqual(r['jobs'], 0)\n        self.assertTrue(r['accepting'])\n\n    def test_idle_without_alert(self):\n        items = replace(BROTHER, 'printer-alert-description', [])\n        self.assertEqual(ipp.interpret(attrs_of(items))['state'], 1)\n\n    def test_printing_and_stopped(self):\n        r = ipp.interpret(attrs_of(replace(BROTHER, 'printer-state', [(0x23, 'printer-state', i32(4))])))\n        self.assertEqual(r['state'], 2)\n        self.assertTrue(r['printing'])\n        r = ipp.interpret(attrs_of(replace(BROTHER, 'printer-state', [(0x23, 'printer-state', i32(5))])))\n        self.assertEqual(r['state'], 3)\n\n    def reasons(self, *rs):\n        items = [it for it in BROTHER if it[1] != 'printer-state-reasons']\n        new = multi(0x44, 'printer-state-reasons', [r.encode() for r in rs])\n        return ipp.interpret(attrs_of(items + new))\n\n    def test_reasons(self):\n        r = self.reasons('toner-low-warning')\n        self.assertTrue(r['low_toner'])\n        self.assertEqual(r['err'], 1)\n        r = self.reasons('toner-empty-error')\n        self.assertTrue(r['low_toner'])\n        self.assertEqual(r['err'], 2)\n        r = self.reasons('media-jam-error')\n        self.assertTrue(r['jam'])\n        self.assertEqual(r['err'], 6)\n        r = self.reasons('door-open')\n        self.assertTrue(r['door_open'])\n        self.assertEqual(r['err'], 5)\n        r = self.reasons('media-low-report')\n        self.assertTrue(r['low_paper'])\n        self.assertEqual((r['paper'], r['err']), (1, 3))\n        r = self.reasons('media-empty-error')\n        self.assertEqual((r['paper'], r['err']), (2, 4))\n        r = self.reasons('marker-waste-full-error')\n        self.assertEqual(r['err'], 9)\n        r = self.reasons('offline-report')\n        self.assertEqual(r['err'], 7)\n        r = self.reasons('fuser-over-temp-error')\n        self.assertEqual(r['err'], 8)\n        r = self.reasons('paused')\n        self.assertEqual(r['err'], 0)\n\n    def test_several_reasons_most_serious_wins(self):\n        r = self.reasons('toner-low-warning', 'media-jam-error', 'door-open-error')\n        self.assertTrue(r['jam'] and r['door_open'] and r['low_toner'])\n        self.assertEqual(r['err'], 6)\n\n    def test_low_level_from_numbers(self):\n        items = replace(BROTHER, 'marker-levels', [(0x21, 'marker-levels', i32(15))])\n        r = ipp.interpret(attrs_of(items))     # 15 <= low-level 16\n        self.assertTrue(r['low_toner'])\n        self.assertEqual(r['err'], 1)\n        items = replace(BROTHER, 'marker-levels', [(0x21, 'marker-levels', i32(0))])\n        r = ipp.interpret(attrs_of(items))\n        self.assertEqual(r['err'], 2)\n        items = [it for it in BROTHER if it[1] != 'marker-low-levels']\n        items = replace(items, 'marker-levels', [(0x21, 'marker-levels', i32(10))])\n        self.assertTrue(ipp.interpret(attrs_of(items))['low_toner'])    # default 10 percent\n\n    def test_color_printer(self):\n        markers = (('Black Toner', 'toner', 80, '#000000'),\n                   ('Cyan Toner', 'toner', 60, '#00ffff'),\n                   ('M', 'toner', -2, '#ff00ff'),\n                   ('', 'toner', 5, '#ffff00'),\n                   ('Waste Toner Box', 'waste-toner', 90, '#000000'))\n        items = [it for it in BROTHER if not it[1].startswith('marker-')]\n        items += multi(0x42, 'marker-names', [m[0].encode() for m in markers])\n        items += multi(0x44, 'marker-types', [m[1].encode() for m in markers])\n        items += multi(0x21, 'marker-levels', [i32(m[2]) for m in markers])\n        items += multi(0x41, 'marker-colors', [m[3].encode() for m in markers])\n        r = ipp.interpret(attrs_of(items))\n        self.assertEqual(r['levels'], {'K': 80, 'C': 60, 'M': None, 'Y': 5})\n        self.assertTrue(r['low_toner'])         # yellow at 5 percent\n        self.assertEqual(r['err'], 1)\n\n    def test_scaled_levels(self):\n        items = replace(BROTHER, 'marker-levels', [(0x21, 'marker-levels', i32(500))])\n        items = replace(items, 'marker-high-levels', [(0x21, 'marker-high-levels', i32(1000))])\n        items = replace(items, 'marker-low-levels', [(0x21, 'marker-low-levels', i32(100))])\n        r = ipp.interpret(attrs_of(items))\n        self.assertEqual(r['levels'], {'K': 50})\n        self.assertFalse(r['low_toner'])\n\n    def test_paper_from_trays(self):\n        def tray(level, cap=250, typ='sheetFeedAutoNonRemovableTray'):\n            return ('type=%s;maxcapacity=%d;level=%d;unit=sheets;' % (typ, cap, level)).encode()\n        base = [it for it in BROTHER if it[1] != 'printer-input-tray']\n        r = ipp.interpret(attrs_of(base + [(0x30, 'printer-input-tray', tray(0))]))\n        self.assertEqual(r['paper'], 2)\n        r = ipp.interpret(attrs_of(base + [(0x30, 'printer-input-tray', tray(10))]))\n        self.assertEqual(r['paper'], 1)\n        r = ipp.interpret(attrs_of(base + [(0x30, 'printer-input-tray', tray(200))]))\n        self.assertEqual(r['paper'], 0)\n        # unknown level (-3) and an empty manual tray must not count\n        r = ipp.interpret(attrs_of(base + [(0x30, 'printer-input-tray', tray(-3)),\n                                           (0x30, '', tray(0, 1, 'sheetFeedManual'))]))\n        self.assertEqual(r['paper'], 0)\n\n    def test_not_accepting_and_jobs(self):\n        items = replace(BROTHER, 'printer-is-accepting-jobs', [(0x22, 'printer-is-accepting-jobs', bytes([0]))])\n        items = replace(items, 'queued-job-count', [(0x21, 'queued-job-count', i32(3))])\n        r = ipp.interpret(attrs_of(items))\n        self.assertFalse(r['accepting'])\n        self.assertEqual(r['jobs'], 3)\n\n\nclass TestFinding(unittest.TestCase):\n    MDNS = {'results': [\n        {'service_type': '_ipp._tcp', 'instance': 'Brother HL-L2325DW', 'host': 'brw.local', 'port': 631,\n         'addresses': ['192.168.0.140'], 'txt': {'rp': 'ipp/print', 'ty': 'Brother HL-L2325DW'}},\n        {'service_type': '_pdl-datastream._tcp', 'instance': 'Brother HL-L2325DW', 'host': 'brw.local',\n         'port': 9100, 'addresses': ['192.168.0.140'], 'txt': {'ty': 'Brother HL-L2325DW'}},\n        {'service_type': '_printer._tcp', 'instance': 'Other', 'host': 'x.local', 'port': 515,\n         'addresses': ['192.168.0.77'], 'txt': {}},\n        {'service_type': '_http._tcp', 'instance': 'Camera', 'host': 'cam.local', 'port': 80,\n         'addresses': ['192.168.0.50'], 'txt': {}},\n    ]}\n\n    def test_extract_mdns(self):\n        c = ipp.extract_mdns(self.MDNS)\n        by = {x['host']: x for x in c}\n        self.assertEqual(set(by), {'192.168.0.140', '192.168.0.77'})\n        self.assertEqual(by['192.168.0.140']['path'], '/ipp/print')\n        self.assertEqual(by['192.168.0.140']['port'], 631)\n        self.assertEqual(by['192.168.0.77']['port'], 631)      # LPD port is never used as IPP\n\n    def test_extract_mdns_other_shapes(self):\n        self.assertEqual(ipp.extract_mdns([]), [])\n        self.assertEqual(ipp.extract_mdns({'command': 'bonjour', 'success': True, 'mdns': []}), [])\n        c = ipp.extract_mdns({'mdns': [{'name': 'HP Printer _ipp._tcp', 'ip': '10.0.0.9'}]})\n        self.assertEqual([x['host'] for x in c], ['10.0.0.9'])\n        self.assertEqual(ipp.extract_mdns('garbage'), [])\n\n    def test_parse_targets(self):\n        t = ipp.parse_targets('192.168.0.5, 10.0.0.2:8631 ; ipps://10.0.0.3/ipp/print' + chr(10) + 'bad bad')\n        self.assertEqual([(x['host'], x['port'], x['scheme'], x['path']) for x in t],\n                         [('192.168.0.5', 631, 'ipp', ''), ('10.0.0.2', 8631, 'ipp', ''),\n                          ('10.0.0.3', 631, 'ipps', '/ipp/print')])\n        self.assertTrue(all(x['manual'] for x in t))\n        self.assertEqual(ipp.parse_targets(''), [])\n        self.assertEqual(ipp.parse_targets('http://x.y/z'), [])\n\n    def test_scan_targets(self):\n        self.assertEqual(ipp.scan_targets('10.0.0.0/30'), ['10.0.0.1', '10.0.0.2'])\n        self.assertEqual(len(ipp.scan_targets('10.0.0.0/24, junk')), 254)\n        self.assertEqual(ipp.scan_targets('10.0.0.0/16'), [])           # too large\n        import ipaddress\n        own = ipaddress.ip_network('192.168.7.0/24')\n        self.assertEqual(len(ipp.scan_targets('', own=own)), 254)\n\n\nclass FakePrinter(BaseHTTPRequestHandler):\n    ok_path = '/ipp/printer'\n    body = reply(BROTHER)\n\n    def do_POST(self):\n        self.rfile.read(int(self.headers.get('Content-Length', 0)))\n        if self.path != self.ok_path:\n            self.send_response(404)\n            self.end_headers()\n            return\n        self.send_response(200)\n        self.send_header('Content-Type', 'application/ipp')\n        self.send_header('Content-Length', str(len(self.body)))\n        self.end_headers()\n        self.wfile.write(self.body)\n\n    def log_message(self, *a):\n        pass\n\n\nclass TestNetwork(unittest.TestCase):\n    @classmethod\n    def setUpClass(cls):\n        cls.srv = HTTPServer(('127.0.0.1', 0), FakePrinter)\n        cls.port = cls.srv.server_address[1]\n        threading.Thread(target=cls.srv.serve_forever, daemon=True).start()\n\n    @classmethod\n    def tearDownClass(cls):\n        cls.srv.shutdown()\n\n    def test_query_and_probe(self):\n        self.assertIsNotNone(ipp.query('127.0.0.1', self.port, '/ipp/printer'))\n        self.assertIsNone(ipp.query('127.0.0.1', self.port, '/nope'))\n        res = ipp.probe({'host': '127.0.0.1', 'port': self.port, 'path': '', 'scheme': 'ipp'})\n        self.assertEqual(res[0], '/ipp/printer')\n        self.assertEqual(ipp.identity(res[1])['name'], 'Brother HL-L2325DW')\n\n    def test_closed_port(self):\n        self.assertIsNone(ipp.query('127.0.0.1', 1, '/ipp/print', timeout=1))\n        self.assertIsNone(ipp.probe({'host': '127.0.0.1', 'port': 1, 'path': '', 'scheme': 'ipp'}, timeout=1))\n\n    def test_scan_open(self):\n        self.assertEqual(ipp.scan_open(['127.0.0.1'], port=self.port), ['127.0.0.1'])\n        self.assertEqual(ipp.scan_open(['127.0.0.1'], port=1), [])\n        self.assertEqual(ipp.scan_open([], port=1), [])\n\n\nclass FakeNode(ipp.PrinterNode):\n    def setDriver(self, driver, value, *a, **k):\n        self.__dict__.setdefault('vals', {})[driver] = (value, k.get('text'))\n\n\nclass TestManager(unittest.TestCase):\n    def make(self, tmp):\n        poly = MagicMock()\n        poly.getValidAddress.side_effect = lambda a: a.lower()[:14]\n        poly.getValidName.side_effect = lambda n: n\n        ctl = SimpleNamespace(poly=poly, address='ctl', persist_dir=tmp)\n        mgr = mm.Manager(ctl)\n        mgr.started = True\n        mgr.discover_async = MagicMock()\n        return mgr, poly\n\n    def cand(self, ip='192.168.0.140', manual=False):\n        return {'host': ip, 'port': 631, 'path': '', 'scheme': 'ipp', 'manual': manual}\n\n    def setUp(self):\n        self.patch = patch.object(mm, 'PrinterNode', FakeNode)\n        self.patch.start()\n\n    def tearDown(self):\n        self.patch.stop()\n\n    def test_add_persist_reload(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 1)\n            node = list(mgr.nodes.values())[0]\n            poly.addNode.assert_called_once()\n            self.assertEqual(node.vals['ST'], (1, None))\n            self.assertEqual(node.vals['PSTATE'], (4, 'Sleep'))\n            self.assertEqual(node.vals['INK_K'], (50, None))\n            self.assertEqual(node.vals['INK_C'], (-1, 'Not present'))\n            self.assertEqual(node.vals['ACCEPTING'], (1, None))\n            self.assertTrue(os.path.exists(os.path.join(tmp, 'printers.json')))\n            mgr2, poly2 = self.make(tmp)\n            self.assertEqual(list(mgr2.printers), list(mgr.printers))\n            with mgr2.lock:\n                for pid in list(mgr2.printers):\n                    mgr2._ensure_node(pid)\n            poly2.addNode.assert_called_once()\n\n    def test_moved_printer_keeps_node(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            mgr._register(self.cand('192.168.0.200'), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 1)\n            self.assertEqual(list(mgr.printers.values())[0]['ip'], '192.168.0.200')\n            poly.addNode.assert_called_once()\n\n    def test_auto_add_off_and_manual(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr.on_params({'auto_add': 'no'})\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 0)\n            mgr._register(self.cand(manual=True), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 1)\n\n    def test_ignore_list(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr.on_params({'ignore': 'brother'})\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 0)\n            mgr.on_params({'ignore': '192.168.0.140'})\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 0)\n            mgr._register(self.cand(manual=True), '/ipp/print', attrs_of(BROTHER))\n            self.assertEqual(len(mgr.printers), 1)\n\n    def test_same_name_gets_suffix(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            other = replace(BROTHER, 'printer-uuid', [(0x45, 'printer-uuid', b'urn:uuid:11111111-2222-3333-4444-555555555555')])\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            mgr._register(self.cand('192.168.0.141'), '/ipp/print', attrs_of(other))\n            names = sorted(p['name'] for p in mgr.printers.values())\n            self.assertEqual(names, ['Brother HL-L2325DW', 'Brother HL-L2325DW 141'])\n\n    def test_offline_after_two_misses_then_back(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            pid = list(mgr.printers)[0]\n            node = mgr.nodes[pid]\n            with patch.object(mm, 'query', return_value=None):\n                mgr.poll_one(pid)\n                self.assertEqual(node.vals['ST'], (1, None))\n                mgr.poll_one(pid)\n                self.assertEqual(node.vals['ST'], (0, None))\n                self.assertEqual(node.vals['PSTATE'], (0, 'Offline'))\n            with patch.object(mm, 'query', return_value=attrs_of(BROTHER)):\n                mgr.poll_one(pid)\n            self.assertEqual(node.vals['ST'], (1, None))\n            self.assertEqual(mgr.misses[pid], 0)\n\n    def test_five_misses_trigger_rediscovery(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr._register(self.cand(), '/ipp/print', attrs_of(BROTHER))\n            pid = list(mgr.printers)[0]\n            with patch.object(mm, 'query', return_value=None):\n                for _ in range(5):\n                    mgr.poll_one(pid)\n            mgr.discover_async.assert_called()\n\n    def test_check_registers_only_real_printers(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            good = self.cand('10.1.1.1')\n            bad = self.cand('10.1.1.2')\n\n            def fake_probe(c, timeout=4.0):\n                return ('/ipp/print', attrs_of(BROTHER)) if c['host'] == '10.1.1.1' else None\n            with patch.object(mm, 'probe', fake_probe):\n                mgr._check([good, bad, dict(good)])\n            self.assertEqual([p['ip'] for p in mgr.printers.values()], ['10.1.1.1'])\n\n    def test_params(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            mgr.on_params({'printers': '10.0.0.5', 'auto_add': 'NO', 'scan_network': 'false',\n                           'scan_networks': '10.0.0.0/24', 'ignore': 'a, b'})\n            self.assertFalse(mgr.auto_add)\n            self.assertFalse(mgr.scan_on)\n            self.assertEqual(mgr.ignore, ['a', 'b'])\n            self.assertEqual(mgr.extras[0]['host'], '10.0.0.5')\n            mgr.discover_async.assert_called_once()\n            mgr.on_params({})\n            self.assertTrue(mgr.auto_add and mgr.scan_on)\n\n    def test_mdns_event_starts_check(self):\n        with tempfile.TemporaryDirectory() as tmp:\n            mgr, poly = self.make(tmp)\n            seen = []\n            done = threading.Event()\n\n            def fake_check(c):\n                seen.extend(c)\n                done.set()\n            mgr._check = fake_check\n            mgr.on_mdns(TestFinding.MDNS)\n            self.assertTrue(done.wait(3))\n            self.assertEqual(len(seen), 2)\n            mgr.on_mdns({'command': 'bonjour', 'success': True, 'mdns': []})\n            mgr.on_mdns(None)\n\n\nif __name__ == '__main__':\n    unittest.main()\n"
+  },
+  "custom_param_docs": "# IPP Printers settings\n\nMost people do not need to change anything. Install the plugin, press **Discover** on the controller, and every printer on your network that supports IPP is added as its own node.\n\n**printers** - Optional. Printers to add by address, in case automatic finding misses one. Separate several with commas. Each entry can be a plain IP address such as `192.168.0.140`, an address with a port such as `192.168.0.140:631`, or a full address such as `ipp://192.168.0.140:631/ipp/print`. Use IP addresses, not `.local` names. Printers listed here are always added, even if **auto_add** is `no` or they appear in **ignore**.\n\n**auto_add** - `yes` (the default) adds every IPP printer that is found. Set it to `no` if you only want the printers you list in **printers**. Printers already added keep being monitored either way.\n\n**scan_network** - `yes` (the default) also scans your local network for devices listening on the printing port (631), because automatic name-based finding does not always answer. Set to `no` to use name-based finding and the **printers** list only.\n\n**scan_networks** - Optional. Which networks to scan, as comma-separated ranges such as `192.168.0.0/24, 192.168.1.0/24`. Leave blank to scan the /24 network the eisy is on (for example 192.168.0.1 to 192.168.0.254). A single range may not be larger than 1024 addresses (a /22).\n\n**ignore** - Optional. Names, addresses or IDs of printers you do not want added automatically, separated by commas. A name only needs to contain the text you type, so `office` skips every printer with Office in its name. If you delete a printer node in the eisy and do not want it to come back, put its name or address here.\n\nAfter you change a setting, the plugin picks it up right away. A printer whose address changes is recognised again by its own ID, and its node keeps working.",
+  "custom_typed_params": null,
+  "controller_class": "Controller",
+  "controller_module": "plugin",
+  "version": "1.0.0"
+}

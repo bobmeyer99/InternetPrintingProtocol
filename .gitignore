@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+persist/
+dist/
+*.cert
+*.key
+*.pem
+*.lock
+*.pid
+.iox_env
+.vscode/
