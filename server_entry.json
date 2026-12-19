@@ -1,0 +1,20 @@
+{
+  "name": "IPP Printers",
+  "status": "active",
+  "developer": "b9090@hotmail.com",
+  "author": "BobM",
+  "purchaseOptions": [],
+  "type": "python3",
+  "path": "/usr/home/eisy-ai/generated_plugins/ipp_printers",
+  "executable": "main.py",
+  "runAs": "admin",
+  "install": "install.sh",
+  "desc": "Finds the printers on your network that speak IPP (the Internet Printing Protocol) and shows each one's status: online, idle/printing/stopped, toner or ink levels, paper, jobs waiting, and yes/no conditions for printing, low toner/ink, low paper, door open and paper jam. Read-only: it never prints or changes anything on a printer. Plugin produced using eisy-ai.",
+  "customParams": "{\"printers\": \"\", \"auto_add\": \"yes\", \"scan_network\": \"yes\", \"scan_networks\": \"\", \"ignore\": \"\"}",
+  "discover": true,
+  "isyAccess": false,
+  "requireEisyui": false,
+  "shortPoll": 30,
+  "longPoll": 600,
+  "nsid": "10412762-44c3-4a9c-bad6-d111374c31ba"
+}

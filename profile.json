@@ -1,0 +1,243 @@
+{
+  "editors": [
+    {
+      "id": "ipp_online",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "Offline",
+            "1": "Online"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipp_state",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4",
+          "names": {
+            "0": "Offline",
+            "1": "Idle",
+            "2": "Printing",
+            "3": "Stopped",
+            "4": "Sleeping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipp_error",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2,3,4,5,6,7,8,9",
+          "names": {
+            "0": "None",
+            "1": "Low Toner/Ink",
+            "2": "Out of Toner/Ink",
+            "3": "Low Paper",
+            "4": "Out of Paper",
+            "5": "Door Open",
+            "6": "Paper Jam",
+            "7": "Offline",
+            "8": "Needs Attention",
+            "9": "Waste Full"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipp_yesno",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1",
+          "names": {
+            "0": "No",
+            "1": "Yes"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipp_level",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": -1,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ipp_paper",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0,1,2",
+          "names": {
+            "0": "OK",
+            "1": "Low",
+            "2": "Empty"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ipp_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 999999,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "IPP Printers",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "DISCOVER",
+            "name": "Discover",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "printer",
+      "name": "IPP Printer",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Online",
+          "editor": "ipp_online"
+        },
+        {
+          "id": "PSTATE",
+          "name": "Printer State",
+          "editor": "ipp_state"
+        },
+        {
+          "id": "PRINTING",
+          "name": "Printing",
+          "editor": "ipp_yesno"
+        },
+        {
+          "id": "LOW_TONER",
+          "name": "Low Toner/Ink",
+          "editor": "ipp_yesno"
+        },
+        {
+          "id": "LOW_PAPER",
+          "name": "Low Paper",
+          "editor": "ipp_yesno"
+        },
+        {
+          "id": "DOOR_OPEN",
+          "name": "Door Open",
+          "editor": "ipp_yesno"
+        },
+        {
+          "id": "JAM",
+          "name": "Paper Jam",
+          "editor": "ipp_yesno"
+        },
+        {
+          "id": "ERR",
+          "name": "Error",
+          "editor": "ipp_error"
+        },
+        {
+          "id": "INK_K",
+          "name": "Black Level",
+          "editor": "ipp_level"
+        },
+        {
+          "id": "INK_C",
+          "name": "Cyan Level",
+          "editor": "ipp_level"
+        },
+        {
+          "id": "INK_M",
+          "name": "Magenta Level",
+          "editor": "ipp_level"
+        },
+        {
+          "id": "INK_Y",
+          "name": "Yellow Level",
+          "editor": "ipp_level"
+        },
+        {
+          "id": "PAPER",
+          "name": "Paper",
+          "editor": "ipp_paper"
+        },
+        {
+          "id": "JOBS",
+          "name": "Jobs Queued",
+          "editor": "ipp_count"
+        },
+        {
+          "id": "ACCEPTING",
+          "name": "Accepting Jobs",
+          "editor": "ipp_yesno"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Refresh",
+            "native": "false",
+            "parameters": []
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
