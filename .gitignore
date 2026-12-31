@@ -11,3 +11,5 @@ dist/
 *.pid
 .iox_env
 .vscode/
+
+server_entry.json
