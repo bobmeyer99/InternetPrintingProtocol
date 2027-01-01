@@ -250,6 +250,25 @@ AGENTS.md).
     messages. Tell the customer in the README to press **Test webhook** on the controller after
     installing, and what each result means.
 
+- **AI tools (`server_entry.ai_enabled`, `aiPrompt`, `aiTools`).** Off by default: nodes already
+  let the customer's assistant read and control devices. Turn it on only when the assistant must
+  ask the plugin something and get data back -- a lookup with arguments (holiday dates for a given
+  year), a list or history (upcoming events, recent camera events), or a catalog search.
+  - `aiPrompt`: what the plugin knows and when to call each tool.
+  - `aiTools`: one `{name, description, params}` per tool -- a snake_case `name`, a `description`
+    that says what it returns, and `params` as a JSON Schema of its arguments.
+  - `handle_custom_request(self, request)` is required. `request` is
+    `{'requestId': ..., 'payload': {'tool_name': ..., <the tool's arguments>}}`. Dispatch on
+    `payload['tool_name']` to that tool's `_<tool_name>(self, payload)` helper.
+  - Every path, including an unknown tool and an exception, must reply, or the caller waits until
+    it times out: `self.poly.customResponse(request['requestId'], {'result': json.dumps(result,
+    default=str)})` on success, otherwise
+    `self.poly.customResponseError(request['requestId'], errorMessage=..., status=...)`.
+  - `handle_custom_request` is a plain `def`: run an `async def` helper with `asyncio.run(...)`,
+    importing `asyncio` inside the method.
+  - To change the tools later, call `generate_plugin_scaffold` again, then
+    `update_registered_plugin` and restart the plugin.
+
 - **Picking the right persistent-data bucket.** PG3's `Custom` class backs several named,
   NS-store-persisted containers -- pick by who the data is for and who writes it:
   - **`customParams`** -- flat config fields the *customer* fills in via the UI (API keys,

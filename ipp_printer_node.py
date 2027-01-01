@@ -10,6 +10,7 @@ import re
 import socket
 import struct
 import threading
+import time
 from concurrent.futures import ThreadPoolExecutor
 
 import requests
@@ -595,34 +596,47 @@ class PrinterNode(udi_interface.Node):
         super().__init__(polyglot, primary, address, name)
         self.manager = manager
         self.pid = pid
+        self._started = time.monotonic()
+        self._last_force = float('-inf')
+
+    def _force_due(self):
+        now = time.monotonic()
+        force = now - self._started < 120 or now - self._last_force >= 300
+        if force:
+            self._last_force = now
+        return force
 
     def set_offline(self):
-        self.setDriver('ST', 0)
-        self.setDriver('PSTATE', 0, text='Offline')
-        self.setDriver('PRINTING', 0)
+        force = self._force_due()
+        self.setDriver('ST', 0, force=force)
+        self.setDriver('PSTATE', 0, text='Offline', force=force)
+        self.setDriver('PRINTING', 0, force=force)
+        self._last_force = float('-inf')
 
     def apply(self, r):
-        self.setDriver('ST', 1)
-        self.setDriver('PSTATE', r['state'], text=r['text'] or None)
-        self.setDriver('PRINTING', 1 if r['printing'] else 0)
-        self.setDriver('LOW_TONER', 1 if r['low_toner'] else 0)
-        self.setDriver('LOW_PAPER', 1 if r['low_paper'] else 0)
-        self.setDriver('DOOR_OPEN', 1 if r['door_open'] else 0)
-        self.setDriver('JAM', 1 if r['jam'] else 0)
-        self.setDriver('ERR', r['err'])
+        force = self._force_due()
+        self.setDriver('ST', 1, force=force)
+        self.setDriver('PSTATE', r['state'], text=r['text'] or None, force=force)
+        self.setDriver('PRINTING', 1 if r['printing'] else 0, force=force)
+        self.setDriver('LOW_TONER', 1 if r['low_toner'] else 0, force=force)
+        self.setDriver('LOW_PAPER', 1 if r['low_paper'] else 0, force=force)
+        self.setDriver('DOOR_OPEN', 1 if r['door_open'] else 0, force=force)
+        self.setDriver('JAM', 1 if r['jam'] else 0, force=force)
+        self.setDriver('ERR', r['err'], force=force)
         for colour, drv in self.LEVEL_DRIVERS:
             lv = r['levels'].get(colour)
             if lv is not None:
-                self.setDriver(drv, lv)
+                self.setDriver(drv, lv, force=force)
             elif colour in r['levels']:
-                self.setDriver(drv, -1, text='Unknown')
+                self.setDriver(drv, -1, text='Unknown', force=force)
             else:
-                self.setDriver(drv, -1, text='Not present')
-        self.setDriver('PAPER', r['paper'])
-        self.setDriver('JOBS', r['jobs'])
-        self.setDriver('ACCEPTING', 1 if r['accepting'] else 0)
+                self.setDriver(drv, -1, text='Not present', force=force)
+        self.setDriver('PAPER', r['paper'], force=force)
+        self.setDriver('JOBS', r['jobs'], force=force)
+        self.setDriver('ACCEPTING', 1 if r['accepting'] else 0, force=force)
 
     def refresh(self, command=None):
+        self._last_force = float('-inf')
         threading.Thread(target=self.manager.poll_one, args=(self.pid,), daemon=True).start()
 
     commands = {'REFRESH': refresh}

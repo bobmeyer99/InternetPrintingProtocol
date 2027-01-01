@@ -8,3 +8,7 @@ Sources consulted: Internet Printing Protocol (IPP) Registrations, IPP Mail Arch
 
 Fix: typed printer addresses no longer accept a hostname containing spaces. Test fix: multi-value marker attributes are now encoded contiguously in the colour-printer test.
 
+## 2027-01-01T00:36:33.940067+00:00
+
+1.0.1: printer values are re-sent for 2 minutes after start, then every 5 minutes, after going offline and on Refresh, even if unchanged.
+
